@@ -12,8 +12,12 @@ namespace Ecommerce_Website_Backend.Extensions
             this IServiceCollection services,
             IConfiguration config)
         {
-            var secretKey = config["JwtSettings:SecretKey"]
-                ?? throw new InvalidOperationException("JwtSettings:SecretKey is not configured.");
+            var secretKey = config["JwtSettings:SecretKey"];
+
+            if (string.IsNullOrWhiteSpace(secretKey) || secretKey.Length < 32)
+                throw new InvalidOperationException(
+                    "JwtSettings:SecretKey must be set (at least 32 characters). " +
+                    "Use user-secrets locally and the JwtSettings__SecretKey env variable on Render.");
 
             var key = Encoding.UTF8.GetBytes(secretKey);
 
