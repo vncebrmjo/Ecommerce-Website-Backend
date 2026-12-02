@@ -71,11 +71,8 @@ nunit-*.xml
 
 # SECRETS
 secrets.json
-**/secrets.json
-appsettings.Development.json  
+**/secrets.json 
 
-# User Secrets
-**/Properties/launchSettings.json
 
 # Logs
 *.log
@@ -87,5 +84,3 @@ libman.json
 *.db
 *.db-shm
 *.db-wal
-
-Migrations/
