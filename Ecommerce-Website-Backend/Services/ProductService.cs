@@ -59,8 +59,10 @@ namespace Ecommerce_Website_Backend.Services
                 Sku = request.Sku.Trim(),
                 Price = request.Price,
                 StockQuantity = request.StockQuantity,
+                ImageUrl = string.IsNullOrWhiteSpace(request.ImageUrl) ? null : request.ImageUrl,
                 ProductCategoryId = request.ProductCategoryId,
                 MerchantId = merchantId
+                
             };
 
             db.Products.Add(product);
@@ -108,8 +110,10 @@ namespace Ecommerce_Website_Backend.Services
             product.Sku = request.Sku.Trim();
             product.Price = request.Price;
             product.StockQuantity = request.StockQuantity;
+            product.ImageUrl = string.IsNullOrWhiteSpace(request.ImageUrl) ? null : request.ImageUrl;
             product.ProductCategoryId = request.ProductCategoryId;
             product.MerchantId = merchantId;
+            
 
             await db.SaveChangesAsync(ct);
 

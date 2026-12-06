@@ -23,6 +23,7 @@
             public const int SkuMaxLength = 50;
             public const double PriceMin = 0.01;
             public const double PriceMax = 1_000_000;
+            public const int ImageUrlMaxLength = 2048;
         }
 
 

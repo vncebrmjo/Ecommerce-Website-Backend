@@ -26,6 +26,12 @@ namespace Ecommerce_Website_Backend.Models.Request
         [Range(0, int.MaxValue, ErrorMessage = "Stock quantity cannot be negative")]
         public int StockQuantity { get; set; }
 
+        // Optional; HTTPS only
+        [MaxLength(ValidationConstants.Product.ImageUrlMaxLength,
+            ErrorMessage = "Image URL cannot exceed 2048 characters")]
+        [RegularExpression(@"^https://\S+$", ErrorMessage = "Image URL must start with https://")]
+        public string? ImageUrl { get; set; }
+
         [Required(ErrorMessage = "ProductCategoryId is required")]
         public int ProductCategoryId { get; set; }
 

@@ -25,6 +25,9 @@ namespace Ecommerce_Website_Backend.Configuration
             builder.Property(p => p.Price)
                 .HasPrecision(18, 2);
 
+            builder.Property(p => p.ImageUrl)
+                .HasMaxLength(ValidationConstants.Product.ImageUrlMaxLength);
+
             // block deleting a category that still has products
             builder.HasOne(p => p.ProductCategory)
                 .WithMany()
